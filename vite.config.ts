@@ -7,4 +7,10 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  server: {
+    watch: {
+      usePolling: true,
+      interval: 300,
+    },
+  },
 });
