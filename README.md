@@ -1,75 +1,94 @@
-# React + TypeScript + Vite
+# My Journey Blog
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal journey blog documenting my growth as a Computer Science student, from my first year in college to my On-the-Job Training (OJT) experience.
 
-Currently, two official plugins are available:
+This blog shares my academic milestones, projects, challenges, lessons learned, and experiences that helped shape my skills and perspective as a future software developer.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Academic journey organized from First Year to Fourth Year
+- OJT experience stories and final reflection
+- About Me page
+- Contact page
+- Responsive layout for desktop and mobile
+- Interactive visual effects and navigation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Lucide React
+- Motion
+- OGL
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js
+- npm
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
 
+Clone the repository:
+
+```bash
+git clone <your-repository-url>
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Navigate to the project folder:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd journey-blog
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite in your browser.
+
+## Available Scripts
+
+| Command           | Description                      |
+| ----------------- | -------------------------------- |
+| `npm run dev`     | Start the development server     |
+| `npm run build`   | Build the project for production |
+| `npm run lint`    | Check code for linting issues    |
+| `npm run preview` | Preview the production build     |
+
+## Project Structure
+
+journey-blog/
+├── public/ # Static assets
+├── src/
+│ ├── assets/ # Images and other assets
+│ ├── components/
+│ │ ├── layout/ # Main layout components
+│ │ ├── navigation/ # Sidebar and navigation
+│ │ └── ui/ # Reusable UI components and effects
+│ ├── data/ # Blog journey data
+│ ├── pages/ # Blog pages
+│ ├── routes/ # Application routing
+│ ├── lib/ # Utilities
+│ └── main.tsx # Application entry point
+├── index.html
+├── package.json
+└── vite.config.ts
+
+## Purpose
+
+This project serves as a personal academic journey blog and a reflection of my experiences, development, and learning throughout my Computer Science education and OJT.
+
+Created by **Gerald Franz Berja**
