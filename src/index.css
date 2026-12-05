@@ -7,6 +7,15 @@
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }
 
+/* Bridge: lets Tailwind use theme-aware colors
+   (text-foreground, bg-background/80, border-foreground/10, from-panel-top ...) */
+@theme inline {
+  --color-foreground: var(--fg);
+  --color-background: var(--bg);
+  --color-panel-top: var(--panel-top);
+  --color-panel-bottom: var(--panel-bottom);
+}
+
 /* Dark mode */
 :root {
   font-family: var(--font-sans);
@@ -45,6 +54,12 @@
   --glow: 0 0 24px rgba(255, 255, 255, 0.15);
   --selection: rgba(255, 255, 255, 0.85);
   --selection-text: #000;
+
+  /* tokens for Tailwind (foreground / background / panel) */
+  --fg: #ffffff;
+  --bg: #000000;
+  --panel-top: #171717;
+  --panel-bottom: #000000;
 }
 
 /* Light mode */
@@ -76,6 +91,12 @@
   --glow: 0 0 24px rgba(0, 0, 0, 0.12);
   --selection: rgba(0, 0, 0, 0.8);
   --selection-text: #fff;
+
+  /* tokens for Tailwind (foreground / background / panel) */
+  --fg: #000000;
+  --bg: #ffffff;
+  --panel-top: #ffffff;
+  --panel-bottom: #e5e5e5;
 }
 
 * {
@@ -119,8 +140,9 @@ button {
   background: var(--selection);
 }
 
+/* theme-aware focus ring (was hardcoded white) */
 :focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline: 2px solid color-mix(in srgb, var(--fg) 60%, transparent);
   outline-offset: 3px;
 }
 
@@ -147,21 +169,22 @@ button {
   box-shadow: var(--glow);
 }
 
-/* Thin gradient scrollbar */
+/* Thin gradient scrollbar (theme-aware) */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.3),
-    rgba(255, 255, 255, 0.08)
+    color-mix(in srgb, var(--fg) 30%, transparent),
+    color-mix(in srgb, var(--fg) 8%, transparent)
   );
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 /* Theme ripple transition */
 ::view-transition-old(root),
 ::view-transition-new(root) {

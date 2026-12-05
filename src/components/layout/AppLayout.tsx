@@ -1,12 +1,22 @@
 import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import Sidebar from "../navigation/Sidebar";
-import { DotPattern } from "@/components/ui/dot-pattern";
-import { cn } from "@/lib/utils";
 import { flushSync } from "react-dom";
 
+import Sidebar from "../navigation/Sidebar";
+import { DotPattern } from "@/components/ui/dot-pattern";
+import CommentsSheet from "@/features/engagement/components/CommentsSheet";
+import { useEngagement } from "@/features/engagement/hooks/useEngagement";
+import { cn } from "@/lib/utils";
+
+import {
+  USE_SAMPLE_COMMENTS,
+  sampleComments,
+  sampleStats,
+} from "@/features/engagement/mock/sampleComments";
+
 type Theme = "light" | "dark";
+
 type ViewTransitionDocument = Document & {
   startViewTransition?: (callback: () => void) => unknown;
 };
@@ -15,6 +25,10 @@ function AppLayout() {
   const { pathname } = useLocation();
 
   const [open, setOpen] = useState(false);
+  const [commentsOpen, setCommentsOpen] = useState(false);
+
+  const { stats, comments, hasLiked, likeSite, addComment } = useEngagement();
+
   const [theme, setTheme] = useState<Theme>(() => {
     const savedTheme = localStorage.getItem("theme");
     return savedTheme === "light" ? "light" : "dark";
@@ -66,6 +80,10 @@ function AppLayout() {
       onNavigate={() => setOpen(false)}
       theme={theme}
       onThemeChange={handleThemeChange}
+      stats={stats}
+      hasLiked={hasLiked}
+      onLike={likeSite}
+      onOpenComments={() => setCommentsOpen(true)}
     />
   );
 
@@ -155,6 +173,19 @@ function AppLayout() {
           <Outlet />
         </div>
       </main>
+
+      {/* Global comments sheet */}
+      <CommentsSheet
+        isOpen={commentsOpen}
+        onClose={() => setCommentsOpen(false)}
+        comments={USE_SAMPLE_COMMENTS ? sampleComments : comments}
+        commentCount={
+          USE_SAMPLE_COMMENTS ? sampleComments.length : comments.length
+        }
+        views={USE_SAMPLE_COMMENTS ? sampleStats.views : stats.views}
+        likes={USE_SAMPLE_COMMENTS ? sampleStats.likes : stats.likes}
+        addComment={addComment}
+      />
     </div>
   );
 }

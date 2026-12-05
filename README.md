@@ -14,6 +14,11 @@ This blog shares my academic milestones, projects, challenges, lessons learned, 
 - Responsive layout for desktop and mobile
 - Dark and light theme toggle
 - Interactive visual effects and navigation
+- Global website engagement statistics
+- Unique browser visitor view counter
+- Global like system with one like per browser visitor
+- Visitor comment section with persistent Supabase storage
+- Comment validation, profanity filtering, and submission cooldown
 
 ## Tech Stack
 
@@ -26,6 +31,7 @@ This blog shares my academic milestones, projects, challenges, lessons learned, 
 - React Icons
 - Motion
 - OGL
+- Supabase
 
 ## Getting Started
 
@@ -33,6 +39,7 @@ This blog shares my academic milestones, projects, challenges, lessons learned, 
 
 - Node.js
 - npm
+- Supabase account and project
 
 ### Installation
 
@@ -54,7 +61,20 @@ Install dependencies:
 npm install
 ```
 
-Start the development server:
+### Environment Variables
+
+Create a `.env.local` file in the project root and configure your Supabase project credentials:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
+
+Replace the placeholder values with your Supabase project URL and publishable key.
+
+**Never commit your environment file or expose secret service-role keys in frontend code.**
+
+### Run the Development Server
 
 ```bash
 npm run dev
@@ -82,10 +102,14 @@ journey-blog/
 │   │   ├── layout/          # Main layout components
 │   │   ├── navigation/      # Sidebar and navigation
 │   │   └── ui/              # Reusable UI components and effects
-│   ├── data/                # Blog journey content
+│   ├── features/
+│   │   └── engagement/      # Views, likes, and comments functionality
+│   │       ├── components/  # Engagement UI components
+│   │       └── hooks/       # Engagement state and Supabase integration
+│   ├── data/                # Blog journey content and mock data
 │   ├── pages/               # Blog pages
 │   ├── routes/              # Application routing
-│   ├── lib/                 # Utilities
+│   ├── lib/                 # Utilities and Supabase client
 │   └── main.tsx             # Application entry point
 ├── index.html
 ├── package.json
@@ -101,6 +125,8 @@ The production build is generated using:
 ```bash
 npm run build
 ```
+
+Configure the required Supabase environment variables in Vercel project settings before deployment.
 
 ## Purpose
 

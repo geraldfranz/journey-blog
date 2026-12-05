@@ -2,6 +2,8 @@ import { NavLink } from "react-router-dom";
 import { Briefcase, GraduationCap, Mail, Moon, Sun, User } from "lucide-react";
 import { entries } from "@/data/journey";
 import { cn } from "@/lib/utils";
+import EngagementStats from "@/features/engagement/components/EngagementStats";
+import type { EngagementStats as Stats } from "@/features/engagement/hooks/useEngagement";
 
 type Theme = "light" | "dark";
 
@@ -9,12 +11,20 @@ interface SidebarProps {
   onNavigate?: () => void;
   theme: Theme;
   onThemeChange: (theme: Theme, origin: { x: number; y: number }) => void;
+  stats: Stats;
+  hasLiked: boolean;
+  onLike: () => void;
+  onOpenComments: () => void;
 }
 
 export default function Sidebar({
   onNavigate,
   theme,
   onThemeChange,
+  stats,
+  hasLiked,
+  onLike,
+  onOpenComments,
 }: SidebarProps) {
   const isDark = theme === "dark";
 
@@ -101,6 +111,15 @@ export default function Sidebar({
       </nav>
 
       <div className="mt-auto pt-8">
+        <EngagementStats
+          views={stats.views}
+          likes={stats.likes}
+          comments={stats.comments}
+          hasLiked={hasLiked}
+          onLike={onLike}
+          onOpenComments={onOpenComments}
+          isDark={isDark}
+        />
         <div className={dividerClass} />
 
         <div
@@ -124,7 +143,7 @@ export default function Sidebar({
             aria-label="Light mode"
             aria-pressed={!isDark}
             className={cn(
-              "flex h-7 w-7 items-center justify-center rounded-full transition",
+              "flex h-7 w-7 items-center justify-center rounded-full transition cursor-pointer",
               !isDark
                 ? "bg-white text-black shadow-sm"
                 : "text-white/40 hover:text-white",
@@ -146,7 +165,7 @@ export default function Sidebar({
             aria-label="Dark mode"
             aria-pressed={isDark}
             className={cn(
-              "flex h-7 w-7 items-center justify-center rounded-full transition",
+              "flex h-7 w-7 items-center justify-center rounded-full transition cursor-pointer",
               isDark
                 ? "bg-neutral-800 text-white shadow-sm"
                 : "text-black/40 hover:text-black",
