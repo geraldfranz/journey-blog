@@ -75,7 +75,16 @@ function OjtPage() {
     );
   }
 
-  const photos = post ? (ojtPhotos[post as keyof typeof ojtPhotos] ?? []) : [];
+  const photos =
+    post === "final-reflection"
+      ? [
+          ...ojtPhotos["ojt-story-01"],
+          ...ojtPhotos["ojt-story-02"],
+          ...ojtPhotos["ojt-story-03"],
+        ]
+      : post
+        ? (ojtPhotos[post as keyof typeof ojtPhotos] ?? [])
+        : [];
 
   return (
     <article className="mx-auto max-w-3xl">
