@@ -1,19 +1,45 @@
 import { NavLink } from "react-router-dom";
-import { Briefcase, GraduationCap, Mail, User } from "lucide-react";
+import { Briefcase, GraduationCap, Mail, Moon, Sun, User } from "lucide-react";
 import { entries } from "@/data/journey";
+import { cn } from "@/lib/utils";
 
-const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-3 rounded-md px-2 py-1.5 font-mono text-[13px] transition ${
-    isActive
-      ? "bg-gradient-to-r from-white/10 to-transparent text-white"
-      : "text-white/55 hover:text-white"
-  }`;
+type Theme = "light" | "dark";
 
-const Divider = () => (
-  <div className="my-4 h-px bg-gradient-to-r from-white/15 to-transparent" />
-);
+interface SidebarProps {
+  onNavigate?: () => void;
+  theme: Theme;
+  onThemeChange: (theme: Theme, origin: { x: number; y: number }) => void;
+}
 
-export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+export default function Sidebar({
+  onNavigate,
+  theme,
+  onThemeChange,
+}: SidebarProps) {
+  const isDark = theme === "dark";
+
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    cn(
+      "flex items-center gap-3 rounded-md px-2 py-1.5 font-mono text-[13px] transition",
+      isDark
+        ? isActive
+          ? "bg-gradient-to-r from-white/10 to-transparent text-white"
+          : "text-white/55 hover:text-white"
+        : isActive
+          ? "bg-gradient-to-r from-black/10 to-transparent text-black"
+          : "text-black/55 hover:text-black",
+    );
+
+  const dividerClass = cn(
+    "my-4 h-px bg-gradient-to-r to-transparent",
+    isDark ? "from-white/15" : "from-black/15",
+  );
+
+  const sectionLabelClass = cn(
+    "mb-1 flex items-center gap-2 px-2 font-mono text-[11px] uppercase tracking-widest",
+    isDark ? "text-white/35" : "text-black/40",
+  );
+
   const journey = entries.filter((e) => e.group === "journey");
   const ojt = entries.filter((e) => e.group === "ojt");
 
@@ -23,7 +49,10 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         to="/"
         end
         onClick={onNavigate}
-        className="px-2 text-sm font-medium text-white"
+        className={cn(
+          "px-2 text-sm font-medium",
+          isDark ? "text-white" : "text-black",
+        )}
       >
         Franz Berja
       </NavLink>
@@ -36,10 +65,12 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <Mail size={14} /> contact
         </NavLink>
 
-        <Divider />
-        <p className="mb-1 flex items-center gap-2 px-2 font-mono text-[11px] uppercase tracking-widest text-white/35">
+        <div className={dividerClass} />
+
+        <p className={sectionLabelClass}>
           <GraduationCap size={12} /> journey
         </p>
+
         {journey.map((e) => (
           <NavLink
             key={e.to}
@@ -51,10 +82,12 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </NavLink>
         ))}
 
-        <Divider />
-        <p className="mb-1 flex items-center gap-2 px-2 font-mono text-[11px] uppercase tracking-widest text-white/35">
+        <div className={dividerClass} />
+
+        <p className={sectionLabelClass}>
           <Briefcase size={12} /> ojt
         </p>
+
         {ojt.map((e) => (
           <NavLink
             key={e.to}
@@ -68,13 +101,76 @@ export default function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="mt-auto pt-8">
-        <div className="mb-4 h-px bg-gradient-to-r from-white/15 to-transparent" />
-        <p className="px-2 text-xs leading-relaxed text-white/45">
+        <div className={dividerClass} />
+
+        <div
+          className={cn(
+            "mx-auto mb-5 flex w-fit items-center gap-0.5 rounded-full border p-0.5",
+            isDark
+              ? "border-white/10 bg-white/[0.03]"
+              : "border-black/10 bg-black/[0.03]",
+          )}
+        >
+          <button
+            type="button"
+            onClick={(event) => {
+              const rect = event.currentTarget.getBoundingClientRect();
+
+              onThemeChange("light", {
+                x: rect.left + rect.width / 2,
+                y: rect.top + rect.height / 2,
+              });
+            }}
+            aria-label="Light mode"
+            aria-pressed={!isDark}
+            className={cn(
+              "flex h-7 w-7 items-center justify-center rounded-full transition",
+              !isDark
+                ? "bg-white text-black shadow-sm"
+                : "text-white/40 hover:text-white",
+            )}
+          >
+            <Sun size={13} />
+          </button>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              const rect = event.currentTarget.getBoundingClientRect();
+
+              onThemeChange("dark", {
+                x: rect.left + rect.width / 2,
+                y: rect.top + rect.height / 2,
+              });
+            }}
+            aria-label="Dark mode"
+            aria-pressed={isDark}
+            className={cn(
+              "flex h-7 w-7 items-center justify-center rounded-full transition",
+              isDark
+                ? "bg-neutral-800 text-white shadow-sm"
+                : "text-black/40 hover:text-black",
+            )}
+          >
+            <Moon size={13} />
+          </button>
+        </div>
+
+        <p
+          className={cn(
+            "px-2 text-xs leading-relaxed",
+            isDark ? "text-white/45" : "text-black/45",
+          )}
+        >
           For work, collabs and everything else, reach me at
         </p>
+
         <a
           href="mailto:gfranzb05@gmail.com"
-          className="mt-2 flex items-center gap-2 px-2 font-mono text-[13px] text-white"
+          className={cn(
+            "mt-2 flex items-center gap-2 px-2 font-mono text-[13px]",
+            isDark ? "text-white" : "text-black",
+          )}
         >
           gfranzb05@gmail.com
         </a>
