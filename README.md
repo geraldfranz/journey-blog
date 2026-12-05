@@ -8,9 +8,11 @@ This blog shares my academic milestones, projects, challenges, lessons learned, 
 
 - Academic journey organized from First Year to Fourth Year
 - OJT experience stories and final reflection
+- Photo galleries showcasing academic and internship memories
 - About Me page
-- Contact page
+- Contact page with email, GitHub, and LinkedIn links
 - Responsive layout for desktop and mobile
+- Dark and light theme toggle
 - Interactive visual effects and navigation
 
 ## Tech Stack
@@ -21,6 +23,7 @@ This blog shares my academic milestones, projects, challenges, lessons learned, 
 - Tailwind CSS
 - React Router
 - Lucide React
+- React Icons
 - Motion
 - OGL
 
@@ -36,7 +39,7 @@ This blog shares my academic milestones, projects, challenges, lessons learned, 
 Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/geraldfranz/journey-blog.git
 ```
 
 Navigate to the project folder:
@@ -70,25 +73,39 @@ Open the local URL provided by Vite in your browser.
 
 ## Project Structure
 
+```text
 journey-blog/
-├── public/ # Static assets
+├── public/                  # Static assets
 ├── src/
-│ ├── assets/ # Images and other assets
-│ ├── components/
-│ │ ├── layout/ # Main layout components
-│ │ ├── navigation/ # Sidebar and navigation
-│ │ └── ui/ # Reusable UI components and effects
-│ ├── data/ # Blog journey data
-│ ├── pages/ # Blog pages
-│ ├── routes/ # Application routing
-│ ├── lib/ # Utilities
-│ └── main.tsx # Application entry point
+│   ├── assets/              # Images and other assets
+│   ├── components/
+│   │   ├── layout/          # Main layout components
+│   │   ├── navigation/      # Sidebar and navigation
+│   │   └── ui/              # Reusable UI components and effects
+│   ├── data/                # Blog journey content
+│   ├── pages/               # Blog pages
+│   ├── routes/              # Application routing
+│   ├── lib/                 # Utilities
+│   └── main.tsx             # Application entry point
 ├── index.html
 ├── package.json
 └── vite.config.ts
+```
+
+## Deployment
+
+This project is deployed using Vercel.
+
+The production build is generated using:
+
+```bash
+npm run build
+```
 
 ## Purpose
 
 This project serves as a personal academic journey blog and a reflection of my experiences, development, and learning throughout my Computer Science education and OJT.
 
 Created by **Gerald Franz Berja**
+
+Contact: gfranzb05@gmail.com
