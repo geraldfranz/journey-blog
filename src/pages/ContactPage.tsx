@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { ArrowUpRight } from "lucide-react";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 function ContactPage() {
   const [name, setName] = useState("");
@@ -47,7 +47,7 @@ function ContactPage() {
         <div className="border-t border-[var(--card-border)]">
           <a href="mailto:gfranzb05@gmail.com" className={contactLinkClass}>
             <div className="flex items-center gap-4">
-              <Mail size={18} className="text-[var(--text-muted)]" />
+              <FaEnvelope size={18} className="text-[var(--text-muted)]" />
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)]">
                   Email
