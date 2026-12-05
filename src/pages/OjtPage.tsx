@@ -5,7 +5,7 @@ import Stack from "@/components/Stack";
 
 const ojtPhotos = {
   "ojt-story-01": Object.entries(
-    import.meta.glob("@/assets/ojt-story-01-gallery/*.{jpg,jpeg,png,webp}", {
+    import.meta.glob("@/assets/ojt-story-01-gallery/*.webp", {
       eager: true,
       query: "?url",
       import: "default",
@@ -19,7 +19,7 @@ const ojtPhotos = {
     })),
 
   "ojt-story-02": Object.entries(
-    import.meta.glob("@/assets/ojt-story-02-gallery/*.{jpg,jpeg,png,webp}", {
+    import.meta.glob("@/assets/ojt-story-02-gallery/*.webp", {
       eager: true,
       query: "?url",
       import: "default",
@@ -33,7 +33,7 @@ const ojtPhotos = {
     })),
 
   "ojt-story-03": Object.entries(
-    import.meta.glob("@/assets/ojt-story-03-gallery/*.{jpg,jpeg,png,webp}", {
+    import.meta.glob("@/assets/ojt-story-03-gallery/*.webp", {
       eager: true,
       query: "?url",
       import: "default",

@@ -13,7 +13,7 @@ const loadGallery = (images: Record<string, unknown>) =>
     }));
 
 const firstYearPhotos = loadGallery(
-  import.meta.glob("@/assets/first-year-gallery/*.{jpg,jpeg,png,webp}", {
+  import.meta.glob("@/assets/first-year-gallery/*.webp", {
     eager: true,
     query: "?url",
     import: "default",
@@ -21,7 +21,7 @@ const firstYearPhotos = loadGallery(
 );
 
 const secondYearPhotos = loadGallery(
-  import.meta.glob("@/assets/second-year-gallery/*.{jpg,jpeg,png,webp}", {
+  import.meta.glob("@/assets/second-year-gallery/*.webp", {
     eager: true,
     query: "?url",
     import: "default",
@@ -29,7 +29,7 @@ const secondYearPhotos = loadGallery(
 );
 
 const thirdYearPhotos = loadGallery(
-  import.meta.glob("@/assets/third-year-gallery/*.{jpg,jpeg,png,webp}", {
+  import.meta.glob("@/assets/third-year-gallery/*.webp", {
     eager: true,
     query: "?url",
     import: "default",
@@ -37,7 +37,7 @@ const thirdYearPhotos = loadGallery(
 );
 
 const fourthYearPhotos = loadGallery(
-  import.meta.glob("@/assets/fourth-year-gallery/*.{jpg,jpeg,png,webp}", {
+  import.meta.glob("@/assets/fourth-year-gallery/*.webp", {
     eager: true,
     query: "?url",
     import: "default",

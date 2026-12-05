@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import me from "@/assets/me.png";
+import me from "@/assets/me.webp";
 
 const HalftoneReveal = lazy(() => import("@/components/ui/halftone-reveal"));
 
